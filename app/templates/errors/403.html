@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Erreur 403 - 📝 Notes{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-card">
+        <div class="error-code">403</div>
+        <h1>Accès refusé</h1>
+        <p class="error-message">Vous n'avez pas la permission d'accéder à cette ressource.</p>
+        <p class="error-detail">Cette note n'appartient probablement pas à votre compte ou vous n'êtes pas connecté.</p>
+        
+        <div class="error-actions">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary">
+                ← Retour au tableau de bord
+            </a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">
+                → Connexion
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

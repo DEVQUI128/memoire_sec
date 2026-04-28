@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}📝 Notes{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                {% if current_user.is_authenticated %}
+                    <!-- Avatar circulaire avec première lettre du username -->
+                    <a href="{{ url_for('main.dashboard') }}" class="avatar-link">
+                        <div class="avatar-circle">
+                            {{ current_user.username[0].upper() }}
+                        </div>
+                    </a>
+                {% else %}
+                    <!-- Logo pour utilisateurs non connectés -->
+                    <a href="{{ url_for('auth.login') }}" class="brand-link">
+                        <span class="brand-icon">📝</span>
+                        <span class="brand-text">Notes</span>
+                    </a>
+                {% endif %}
+            </div>
+            
+            <ul class="navbar-menu">
+                {% if current_user.is_authenticated %}
+                    <li class="navbar-item">
+                        <span class="navbar-user">{{ current_user.username }}</span>
+                    </li>
+                    <div class="search-container">
+                        <form method="GET" action="{{ url_for('main.search') }}" class="search-form">
+                            <input type="text" name="q" class="search-input" placeholder="Rechercher dans vos notes..." value="{{ search_query or '' }}">
+                            <button type="submit" class="search-button">🔍</button>
+                        </form>
+                    </div>
+                    <li class="navbar-item">
+                        <a href="{{ url_for('notes.create_note') }}" class="navbar-link btn-primary">+ Nouvelle note</a>
+                    </li>
+                    <li class="navbar-item">
+                        <a href="{{ url_for('auth.logout') }}" class="navbar-link btn-danger">Déconnexion</a>
+                    </li>
+                {% else %}
+                    <li class="navbar-item">
+                        <a href="{{ url_for('auth.login') }}" class="navbar-link">Connexion</a>
+                    </li>
+                    <li class="navbar-item">
+                        <a href="{{ url_for('auth.register') }}" class="navbar-link btn-primary">Inscription</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Messages Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    <div class="alert-container">
+                        {{ message }}
+                        <button class="alert-close" onclick="this.parentElement.style.display='none';">&times;</button>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Contenu principal -->
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

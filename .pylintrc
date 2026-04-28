@@ -1,0 +1,30 @@
+# Configuration Pylint pour SonarQube
+# Utilisée pour l'analyse Python
+
+[MASTER]
+# Ignorer ces dossiers
+ignore=.git,.venv,venv,env,__pycache__,build,dist
+
+# Utiliser plusieurs processus
+jobs=4
+
+[MESSAGES CONTROL]
+# Désactiver les avertissements inutiles
+disable=
+    missing-docstring,
+    too-few-public-methods,
+    no-self-use,
+    C0111,
+
+[FORMAT]
+# Style de code
+max-line-length=100
+
+[DESIGN]
+# Complexité acceptable
+max-attributes=7
+max-locals=15
+
+[BASIC]
+# Conventions de nommage
+good-names=i,j,k,ex,Run,_
